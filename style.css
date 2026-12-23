@@ -1,0 +1,315 @@
+  :root {
+    --paper: #f6f1e6;
+    --ink: #2a2620;
+    --faint: #8a8172;
+    --rule: #d9d0bd;
+    --finch: #b5403a;   /* house-finch red */
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: var(--body-size, 1.2rem)/1.6 var(--body-serif, "EB Garamond", Georgia, serif);
+  }
+  main { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+  a { color: var(--finch); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  /* The field-guide entry */
+  .entry { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 1.5rem 0 1.25rem; }
+  .plate { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0; }
+  h1 { font-weight: 600; font-size: 2.8rem; line-height: 1.05; margin: .25rem 0 0; }
+  h1 .pre { display: block; font-weight: 400; font-style: italic; font-size: 1.3rem; color: var(--faint); margin-bottom: .15rem; }
+  .latin { font-style: italic; font-size: 1.25rem; margin: 0 0 1.25rem; text-align: center; }
+  .note { color: var(--faint); font-size: 1rem; margin: 0 0 1.25rem; }
+
+  /* Rotating hero: slides stack and crossfade */
+  .hero { position: relative; aspect-ratio: 4/3; margin: 1.25rem 0 1rem; background: #ebe3d2; }
+  .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .slide.on { opacity: 1; }
+  .slide img, .slide .ph { width: 100%; height: calc(100% - 3.2rem); margin-top: 1rem; object-fit: contain; aspect-ratio: auto; }
+  .slide img { display: block; }
+  .slide figcaption { position: absolute; bottom: .45rem; left: .75rem; right: .75rem; text-align: center; font-size: .9rem; font-style: italic; color: var(--faint); }
+  dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: .35rem 1rem; margin: 0; }
+  dt { font-variant: small-caps; letter-spacing: .04em; color: var(--faint); }
+  dd { margin: 0; }
+  @media (max-width: 520px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: .5rem; } }
+
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1.25rem 0 0; font-size: 1.05rem; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  nav a:hover { color: var(--finch); border-color: var(--finch); }
+
+  section { margin-top: 4rem; }
+  h2 { font-weight: 400; font-size: 1.6rem; margin: 0 0 .25rem; }
+  h2 .no { color: var(--finch); font-size: 1rem; margin-right: .5rem; letter-spacing: .08em; }
+  .lede { color: var(--faint); font-style: italic; margin-top: 0; }
+
+  .poem { margin: 2rem 0; }
+  .poem h3 { font-weight: 600; font-size: 1.15rem; margin: 0 0 .5rem; white-space: normal; }
+  .poem p { margin: 0; white-space: pre-line; }
+
+  .project { margin: 2.5rem 0 3.5rem; }
+  .project h3 { font-weight: 600; font-size: 1.15rem; margin: 0; }
+  .project .kind { color: var(--faint); font-size: .95rem; margin: 0 0 .4rem; }
+  blockquote { margin: .5rem 0 0; font-style: italic; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  figure { margin: 0; }
+  .ph { aspect-ratio: 4/5; background: #ebe3d2; border: 1px dashed var(--rule); display: grid; place-items: center; color: var(--faint); font-size: .9rem; text-align: center; padding: .5rem; }
+  figcaption { font-size: .9rem; color: var(--faint); margin-top: .3rem; }
+  h3.sub { font-weight: 400; font-variant: small-caps; letter-spacing: .05em; margin: 2.5rem 0 0; color: var(--faint); }
+
+  .draft { background: #fff3c4; padding: 0 .2em; }  /* marks placeholder text to replace */
+
+  footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: flex-end; font-size: 1rem; color: var(--faint); }
+  footer img { width: 3rem; opacity: .85; }
+
+  /* Story pages */
+  .story { max-width: 36rem; }
+  .story .plate a { color: var(--faint); text-decoration: none; }
+  .story .kicker { color: var(--finch); font-variant: small-caps; letter-spacing: .06em; margin: 2.5rem 0 0; }
+  .story h1 { margin-bottom: 2rem; }
+  .story p { margin: 0 0 1.1em; }
+  .story .back { margin-top: 3rem; }
+  .excerpt { margin: 1.5rem 0 3.5rem; }
+  .excerpt h4 { font-weight: 600; font-size: 1.1rem; margin: 0 0 .35rem; }
+  .excerpt p { margin: 0 0 .6rem; }
+  .more { font-size: 1rem; }
+
+  /* About */
+  .about-title { font-weight: 600; font-size: 1.15rem; margin: 1rem 0 .75rem; }
+  #about p { margin: 0 0 1em; }
+  .signoff { margin-top: 1.5rem; }
+  .portrait { margin: 0 0 1.5rem; }
+  .portrait img { width: 100%; max-width: 24rem; display: block; }
+  .art-title { display: block; font-style: normal; font-weight: 600; color: var(--ink); }
+  .excerpt.close { margin-top: .35rem; }
+  .gallery figure { margin: 0; }
+  .gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .gallery figcaption { font-size: .9rem; font-style: italic; color: var(--faint); margin-top: .35rem; }
+  .gallery .art-title { font-size: 1rem; }
+  .hobby-label { font-style: italic; color: var(--faint); margin: 1.25rem 0 -.75rem; }
+  .gallery.art { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  /* Hero photo viewer */
+  .slide img { cursor: zoom-in; }
+  #viewer { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+  #viewer::backdrop { background: rgba(30, 26, 20, .88); }
+  #viewer figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 3rem 4rem; box-sizing: border-box; pointer-events: none; }
+  #viewer img { max-width: 100%; max-height: calc(100vh - 8rem); object-fit: contain; pointer-events: auto; box-shadow: 0 .5rem 2rem rgba(0,0,0,.5); }
+  #viewer figcaption { color: #e9e1cf; font-style: italic; font-size: 1rem; text-align: center; }
+  #viewer button { position: fixed; background: none; border: 0; color: #e9e1cf; font: 2.6rem/1 "EB Garamond", Georgia, serif; cursor: pointer; padding: .5rem 1rem; }
+  #viewer button:hover, #viewer button:focus-visible { color: #fff; }
+  #viewer .close { top: .5rem; right: .75rem; }
+  #viewer .prev { left: .5rem; top: 50%; transform: translateY(-50%); }
+  #viewer .next { right: .5rem; top: 50%; transform: translateY(-50%); }
+  .slide { pointer-events: none; }
+  .slide.on { pointer-events: auto; }
+  .gallery a { cursor: zoom-in; }
+  /* Centered title block, then a flourish before the field entry */
+  .entry .plate, .entry h1 { text-align: center; }
+  .entry .latin { margin-bottom: .75rem; }
+  .flourish { display: flex; justify-content: center; margin: 0 0 1.75rem; color: var(--faint); }
+  .flourish svg { max-width: 100%; height: auto; }
+  .flourish .leaf { fill: var(--finch); }
+  .flourish { align-items: center; gap: .4rem; }
+  .flourish img { height: 2.6rem; width: auto; opacity: .9; }
+  .flourish svg { flex: 0 1 156px; }
+  /* Title, stacked like a series logo: North American / FIELD GUIDE / —— to —— / Brian Bondietti */
+  .title { text-align: center; margin: 0; }
+  .title .logo { position: relative; display: inline-block; padding-left: 2.75rem; color: var(--finch); font-weight: 400; text-align: left; }
+  .title .frame { position: absolute; left: 0; top: .24rem; width: 1.9rem; height: calc(100% - .65rem); }  /* top = cap height of N, bottom = baseline of Field Guide */
+  .title .words { display: flex; flex-direction: column; justify-content: center; }
+  /* The two red lines are tracked to the same ink width: "North American" gets .2424em between letters,
+     "Field Guide" .04em; the negative right margin cancels the space letter-spacing adds after the last letter. */
+  .title .l1 { font-variant: small-caps; font-kerning: normal; letter-spacing: .2424em; margin-right: -.2424em; font-size: 1.1rem; line-height: 1; }
+  .title .l2 { font-variant: small-caps; font-kerning: normal; letter-spacing: .04em; margin-right: -.04em; margin-left: .0156em; font-size: 2.1rem; font-weight: 600; line-height: 1; margin-top: .2rem; }
+  .title .to { display: block; font-style: italic; font-weight: 400; font-size: 1.2rem; line-height: 1; color: var(--ink); margin: 1.1rem 0 .1rem; }
+  .title .name { display: block; font-weight: 600; font-size: 2.8rem; line-height: 1.05; }
+  /* "Plate 1" labels the hero photos, as in old natural-history books */
+  .entry .plate { text-align: left; font-variant: small-caps; text-transform: none; letter-spacing: .12em; font-size: .95rem; color: var(--faint); margin: 1.75rem 0 -.9rem; }
+  footer a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .15em; } footer a:hover { color: var(--finch); }
+  /* Range map under the Range entry, with a field-guide key */
+  .range-map { margin: .6rem 0 .4rem; max-width: 22rem; }
+  .range-map img { display: block; width: 100%; height: auto; }
+  .range-map figcaption { font-size: .85rem; color: var(--faint); margin-top: .3rem; }
+  .range-map .key { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -.05em; margin-right: .3em; }
+  .range-map .kl + .kl { margin-left: .9em; }
+  .range-map .key.ancestral { background: #a9cbe0; }
+  .range-map .key.adult { background: #a98bd0; }
+  /* Field-guide size after the Latin name, metric only */
+  .latin .size { font-style: normal; font-size: .85em; color: var(--faint); letter-spacing: .02em; margin-left: .6em; white-space: nowrap; }
+  /* Color-coded thumb tabs on the right edge, one per section */
+  :root { --c-writing: #b5403a; --c-poems: #5b3a6b; --c-gallery: #a9cbe0; --c-about: #d8c39a; }
+  /* Tab colors were picked to stay distinct for red-green and blue-yellow color blindness:
+     two dark tabs with light lettering, two light tabs with dark lettering. */
+  .tabs { position: fixed; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .3rem; z-index: 5; }
+  /* Labels use a Helvetica-style sans in bold caps, like field-guide callouts; body text stays Garamond */
+  :root { --label-sans: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .tabs a { writing-mode: vertical-rl; font-family: var(--label-sans); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; line-height: 1;
+            color: var(--paper); text-decoration: none; padding: .9rem .45rem .9rem .5rem; border-radius: .55rem 0 0 .55rem;
+            transition: padding .15s ease; }
+  .tabs a:hover, .tabs a:focus-visible, .tabs a.here { padding-right: .85rem; }
+  .tabs .t-home { background: #1c1a17; }   /* back to the main field-guide page */
+  .tabs .t-writing { background: var(--c-writing); }
+  .tabs .t-poems { background: var(--c-poems); }
+  .tabs .t-gallery { background: var(--c-gallery); color: var(--ink); }
+  .tabs .t-about { background: var(--c-about); color: var(--ink); }
+  /* each section's numeral takes its tab color */
+  #writing h2 .no { color: var(--c-writing); } #poems h2 .no { color: var(--c-poems); }
+
+  @media (max-width: 700px) { .tabs { display: none; } }
+  /* Running header on story and poem pages, like the top line of a field-guide page */
+  .running-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+                  font-variant: small-caps; letter-spacing: .1em; font-size: .9rem; color: var(--faint);
+                  border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin: 0; }
+  .running-head a { color: var(--faint); text-decoration: none; }
+  .running-head a:hover { color: var(--finch); }
+  .running-head .rh-no { margin-right: .25em; }
+  .rh-writing .rh-no { color: var(--c-writing); } .rh-poems .rh-no { color: var(--c-poems); }
+  .rh-gallery .rh-no { color: #3d6a8a; } .rh-about .rh-no { color: #8a6a35; }   /* darker shades of the light tabs, readable as text */
+  /* Section pages: the gallery gets a little more room */
+  .section-page:has(.gallery) { max-width: 44rem; }
+  /* The tab for the page you're on is hidden, so only the other pages show */
+  .tabs a.here { display: none; }
+  /* Home page link bar sits below the entry's closing rule, apart from the field notes */
+  nav.pages { margin: 1rem 0 0; }
+  /* Footer: Meg sits on top with the round edge of her haunch on the body-text edge (32.6% into
+     the drawing) and her tail reaching left into the margin; the Vibecoded line and, on the home
+     page, the page links sit under her on the same edge. */
+  :root { --text-edge: 0rem; --meg: 4rem; }
+  footer { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: .6rem;
+           padding-left: var(--text-edge); }
+  footer img { order: -1; width: var(--meg); margin-left: calc(var(--meg) * -.326); }
+  body:has(header dl) { --text-edge: 9.5rem; }          /* home page: the field-notes text column */
+  body:has(header dl) footer { border-top: 0; margin-top: 2rem; padding-top: 0; }
+  footer nav.pages { margin: 0; }
+  @media (max-width: 520px) { body:has(header dl) { --text-edge: 0rem; } }
+  /* Home page footer order: page links, a gap, Meg, then the Vibecoded line */
+  footer nav.pages { order: -2; margin-bottom: 1.75rem; }
+  /* Family box: sans-serif overview between the photos and the field notes, like a field guide's family intro */
+  .family-box { font-family: var(--label-sans); font-size: .85rem; line-height: 1.55; color: var(--ink);
+                background: #ece4d3; border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 0 0 1.75rem; }
+  .family-box h2 { font-family: var(--label-sans); font-size: .95rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: 0; }
+  .family-box .fam-common { text-transform: uppercase; letter-spacing: .08em; }
+  .family-box .fam-latin { font-style: italic; font-weight: 400; color: var(--faint); margin-left: .35rem; }
+  .family-box p { margin: 0; }
+  /* Combined male/female sign between the Latin name and the size, drawn for this site */
+  .latin .sex { height: 1.3em; width: auto; vertical-align: -.3em; color: var(--faint); margin: 0 .15em; }
+  /* Page-title style (the font itself is set further down, where Avant Garde was chosen) */
+  :root { --label-sans: "TeX Gyre Heros", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  /* Page titles on the section and story pages: sans, all caps, regular weight */
+  .story h1 { font-family: var(--label-sans); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; font-size: 2.3rem; line-height: 1.1; }
+  .story h1 .pre { font-family: var(--body-serif, "EB Garamond", Georgia, serif); text-transform: none; letter-spacing: 0; }
+  /* Brian's pick (2026-12-12): Avant Garde-style sans (TeX Gyre Adventor) for tabs and page titles,
+     with Garamond body text. The Hillbillies box keeps the Helvetica-style sans. Page titles are finch red
+     at 80% so they don't shout. */
+  @font-face { font-family: "TeX Gyre Adventor"; src: url(fonts/texgyreadventor-regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "TeX Gyre Adventor"; src: url(fonts/texgyreadventor-bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
+  :root { --label-sans: "TeX Gyre Adventor", "Avant Garde", "Century Gothic", sans-serif;
+}
+  /* Two fonts only (2026-12-12): box heading in the label sans, box paragraph in Garamond */
+  .family-box { font-family: var(--body-serif, "EB Garamond", Georgia, serif); font-size: 1.02rem; line-height: 1.5; }
+  .family-box h2 { font-family: var(--label-sans); font-weight: 400; font-size: 1rem; }
+  .family-box .fam-latin { font-family: var(--body-serif, "EB Garamond", Georgia, serif); font-size: 1.05rem; }
+  .story h1 { color: color-mix(in srgb, var(--finch) 80%, var(--paper)); }   /* page titles: finch red at 80% */
+  /* More label spots in the sans (2026-12-12): the size line and "Plate 1" ("to" stays Garamond) */
+  .latin .size { font-family: var(--label-sans); font-size: .62em; letter-spacing: .06em; margin-left: 0; vertical-align: .12em; }
+  .latin .sex { margin: 0 .3em 0 .9em; }        /* the symbol sits with the size, away from the Latin name */
+  .entry .plate { font-family: var(--label-sans); font-variant: normal; text-transform: uppercase; font-size: .72rem; letter-spacing: .14em; }
+  /* Footer page links: one underline only (the footer's own underline was doubling the nav rule) */
+  footer nav.pages a { text-decoration: none; }
+  /* Vibecoded line in the label sans */
+  footer > span { font-family: var(--label-sans); font-size: .8rem; letter-spacing: .03em; }
+  /* Tabs (2026-12-12): every tab aubergine, the page you're on in finch red and shown again */
+  .tabs a, .tabs .t-home, .tabs .t-writing, .tabs .t-poems, .tabs .t-gallery, .tabs .t-about { background: var(--c-poems); color: var(--paper); }
+  .tabs a.here { display: block; background: var(--finch); }
+  /* Hillbillies box on the map's light blue */
+  .family-box { background: #a9cbe0; border-color: #93b7cf; }
+  .family-box .fam-latin { color: #4a5560; }
+  /* Lighter blue box; purple tabs stick out less than the red "you are here" tab */
+  .family-box { background: #c8dae2; border-color: #b3cbd8; }
+  .tabs a:not(.here) { padding-left: .3rem; padding-right: .3rem; }
+  .tabs a:not(.here):hover, .tabs a:not(.here):focus-visible { padding-right: .55rem; }
+  .tabs { align-items: flex-end; }   /* each tab keeps its own width, so the red one sticks out */
+  /* Unchosen tabs near-black; the Hillbillies box back on the same tan as the photo plate */
+  .tabs a:not(.here) { background: #1c1a17; color: var(--paper); }
+  .family-box { background: #ebe3d2; border-color: var(--rule); }
+  .family-box .fam-latin { color: var(--faint); }
+  /* Each page has its own color (2026-12-12): Field Guide red, Writing aubergine, Poems lime,
+     Gallery yellow, About blue. Tabs are black until hovered or current, then show that page's color.
+     Lime and yellow are too pale for lettering, so titles use a deeper shade of the same hue. */
+  :root { --p-home: #b5403a; --p-writing: #5b3a6b; --p-poems: #8cc63f; --p-gallery: #ffd60a; --p-about: #2a6fb0;
+          --p-poems-text: #4a7a1c; --p-gallery-text: #8a6a00; }
+  .tabs a { transition: background-color .15s, padding .15s; }
+  .tabs .t-home:is(:hover, :focus-visible, .here)    { background: var(--p-home); color: var(--paper); }
+  .tabs .t-writing:is(:hover, :focus-visible, .here) { background: var(--p-writing); color: var(--paper); }
+  .tabs .t-poems:is(:hover, :focus-visible, .here)   { background: var(--p-poems); color: #1c1a17; }
+  .tabs .t-gallery:is(:hover, :focus-visible, .here) { background: var(--p-gallery); color: #1c1a17; }
+  .tabs .t-about:is(:hover, :focus-visible, .here)   { background: var(--p-about); color: var(--paper); }
+  body:has(.rh-writing) .story h1, .rh-writing .rh-no { color: var(--p-writing); }
+  body:has(.rh-poems) .story h1, .rh-poems .rh-no     { color: var(--p-poems-text); }
+  body:has(.rh-gallery) .story h1, .rh-gallery .rh-no { color: var(--p-gallery-text); }
+  body:has(.rh-about) .story h1, .rh-about .rh-no     { color: var(--p-about); }
+  /* Gallery color: the sunlit heather purple sampled from the Montana painting (art-montana.jpg) */
+  :root { --p-gallery: #836282; --p-gallery-text: #836282; }
+  .tabs .t-gallery:is(:hover, :focus-visible, .here) { color: var(--paper); }
+  /* Writing color: the ultramarine sampled from the 808 painting (art-808.jpg) */
+  :root { --p-writing: #0b348c; }
+  /* About goes back to finch red, same as the Field Guide */
+  :root { --p-about: #b5403a; }
+  /* Links take the page's color (2026-12-12). Lime uses its deeper text shade. The running header,
+     footer and tabs keep their own colors because their rules are more specific than this one. */
+  a { color: var(--page-link, var(--finch)); }
+  a:hover { color: var(--page-link, var(--finch)); }
+  body:has(.rh-writing) { --page-link: var(--p-writing); }
+  body:has(.rh-poems)   { --page-link: var(--p-poems-text); }
+  body:has(.rh-gallery) { --page-link: var(--p-gallery-text); }
+  body:has(.rh-about)   { --page-link: var(--p-about); }
+  /* Poems tab uses the deeper green from the title and links */
+  .tabs .t-poems:is(:hover, :focus-visible, .here) { background: var(--p-poems-text); color: var(--paper); }
+  /* About: a warm primary orange, deep enough to read as text on the paper */
+  :root { --p-about: #b85410; }
+  /* About tab in a brighter orange (stays distinct from the Poems green for color-blind readers);
+     the title and links keep the deeper orange so they stay readable on the paper */
+  .tabs .t-about:is(:hover, :focus-visible, .here) { background: #f08a24; color: #1c1a17; }
+  .tabs .t-about:is(:hover, :focus-visible, .here) { color: var(--paper); }   /* light lettering, Brian's call */
+  /* Vibecoded line faded to 70% so it recedes unless you look for it */
+  footer > span, footer > span a { color: color-mix(in srgb, var(--faint) 70%, var(--paper)); text-decoration-color: color-mix(in srgb, var(--rule) 70%, var(--paper)); }
+  /* Photo under a story title */
+  .story-photo { margin: 0 0 2rem; }
+  .story-photo img { display: block; width: 100%; height: auto; }
+  /* Story kickers ("Memoir", "A fable", "Chapter Three") take the page color */
+  body:has(.rh-writing) .kicker { color: var(--p-writing); }
+  /* Story pages: kicker in Avant Garde caps; the story title back in Garamond, regular case, usual size */
+  .story .kicker { font-family: var(--label-sans); font-variant: normal; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; }
+  .story:has(.kicker) h1 { font-family: var(--body-serif, "EB Garamond", Georgia, serif); text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 2.8rem; line-height: 1.05; }
+  body .story:has(.kicker) h1 { color: var(--ink); }   /* story titles in ink; the kicker carries the page color */
+  /* Photo partway through a story: modest size, centered, with a field-guide caption */
+  .story-inline { margin: 2rem auto; max-width: 22rem; }
+  .story-inline img { display: block; width: 100%; height: auto; }
+  .story-inline figcaption { font-style: italic; font-size: .9rem; color: var(--faint); text-align: center; margin-top: .45rem; }
+  /* Range map: key colors are 50% tints of the 808 ultramarine and the Montana heather; key labels in the sans */
+  .range-map .key.ancestral { background: #8092b9; }
+  .range-map .key.adult { background: #bcaab4; }
+  .range-map figcaption { font-family: var(--label-sans); font-style: normal; font-size: .72rem; letter-spacing: .02em; color: var(--faint); }
+  /* Range map, adjusted: lighter blue (35% ultramarine), heather spots at full strength so they stand out */
+  .range-map .key.ancestral { background: #a4afc6; }
+  .range-map .key.adult { background: #836282; }
+  .range-map figcaption .kl { white-space: nowrap; }
+  .range-map figcaption { display: flex; flex-wrap: wrap; gap: .1rem .9em; }
+  .range-map .kl + .kl { margin-left: 0; }
+  /* Poems in Avant Garde (Brian's call, 2026-12-12): lines and titles */
+  .poem p { font-family: var(--label-sans); font-size: 1.02rem; line-height: 1.75; letter-spacing: .01em; }
+  .poem h3 { font-family: var(--label-sans); font-weight: 700; font-size: 1.1rem; letter-spacing: .01em; }
+  .poem h3 { text-transform: uppercase; font-size: .82rem; letter-spacing: .12em; margin-bottom: .7rem; }   /* small caps-style poem titles */
+  /* Poem titles in the page color; more air around each poem */
+  .poem h3 { color: var(--page-link, var(--ink)); }
+  .poem { margin: 3.5rem 0; }
+  .poem { margin: 4.75rem 0; }   /* a bit more air between poems */
+  .poem { margin: 6rem 0; }
+  .entry .latin { margin-bottom: 2rem; }   /* room between the species line and the field notes */
+  .story-art { max-width: 22rem; margin-left: auto; margin-right: auto; }   /* square artwork: smaller and centered */
+  .story-art { margin-left: 0; margin-right: 0; }   /* lined up with the left edge of the text */
+  /* Byline: small faded Avant Garde caps with a thin rule before the story */
+  .story .byline { font-family: var(--label-sans); text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; color: var(--faint); padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); margin: 0 0 2rem; }

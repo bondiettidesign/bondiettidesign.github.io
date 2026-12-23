@@ -313,3 +313,11 @@
   .story-art { margin-left: 0; margin-right: 0; }   /* lined up with the left edge of the text */
   /* Byline: small faded Avant Garde caps with a thin rule before the story */
   .story .byline { font-family: var(--label-sans); text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; color: var(--faint); padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); margin: 0 0 2rem; }
+
+  /* Writing page: genre label over each title, Avant Garde caps in a screened (55%) tint of the page color */
+  .excerpt .genre { font-family: var(--label-sans); text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; margin: 0 0 .2rem;
+                    color: #7583ae; color: color-mix(in srgb, var(--p-writing) 55%, var(--paper)); }
+
+  /* Caption and photo credit under a story's lead photo */
+  .story-photo figcaption { font-style: italic; font-size: .9rem; color: var(--faint); margin-top: .45rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; }
+  .story-photo .credit { font-family: var(--label-sans); font-style: normal; text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; }

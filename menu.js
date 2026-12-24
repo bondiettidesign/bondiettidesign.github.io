@@ -1,5 +1,5 @@
 // Phone menu: on narrow screens the side tabs fold into a menu behind a button
-// at the top right of the page, and a quiet up arrow appears once you've scrolled
+// in the top right corner (faded to half while you scroll), and a quiet up arrow appears once you've scrolled
 // down a long page. Both buttons are made here so each page only needs this script.
 (() => {
   const tabs = document.querySelector('nav.tabs');
@@ -42,7 +42,10 @@
   up.setAttribute('aria-label', 'Back to top');
   up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.append(up);
-  const onScroll = () => up.classList.toggle('show', scrollY > innerHeight * 1.5);
+  const onScroll = () => {
+    up.classList.toggle('show', scrollY > innerHeight * 1.5);
+    btn.classList.toggle('faded', scrollY > 80);
+  };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   up.addEventListener('click', () => {

@@ -324,20 +324,23 @@
 
   /* Phone menu (2026-12-23): below 700px the side tabs fold into a menu. menu.js adds the button
      before the tabs; the open menu drops down from the top right, same black tabs, the page
-     you're on in its own color. The button sits at the top of the page and scrolls away with it;
-     the back-to-top arrow (also from menu.js) is the way out of a long page. Desktop is unchanged:
+     you're on in its own color. The button stays in the corner and fades to half strength once
+     you scroll (full again at the top or when touched); the back-to-top arrow (also from menu.js)
+     is a second way out of a long page. Desktop is unchanged:
      both buttons stay hidden there. */
   .menu-btn, .to-top { display: none; }
   @media (max-width: 700px) {
     .menu-btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .3rem;
-                position: absolute; top: .75rem; right: .75rem; z-index: 6; width: 2.75rem; height: 2.75rem; padding: 0;
-                background: #1c1a17; border: 0; border-radius: .55rem; cursor: pointer; }
+                position: fixed; top: .75rem; right: .75rem; z-index: 6; width: 2.75rem; height: 2.75rem; padding: 0;
+                background: #1c1a17; border: 0; border-radius: .55rem; cursor: pointer; transition: opacity .25s ease; }
+    .menu-btn.faded { opacity: .5; }
+    .menu-btn.faded:is(:hover, :focus-visible, :active, .open) { opacity: 1; }
     .menu-btn span { display: block; width: 1.25rem; height: 2px; background: var(--paper); border-radius: 1px; transition: transform .15s ease, opacity .15s ease; }
     .menu-btn.open span:nth-child(1) { transform: translateY(calc(.3rem + 2px)) rotate(45deg); }
     .menu-btn.open span:nth-child(2) { opacity: 0; }
     .menu-btn.open span:nth-child(3) { transform: translateY(calc(-.3rem - 2px)) rotate(-45deg); }
     .menu-btn:focus-visible { outline: 2px solid var(--finch); outline-offset: 2px; }
-    .tabs.open { display: flex; position: absolute; margin: 0; top: 4rem; right: .75rem; transform: none; align-items: stretch; min-width: 11rem; z-index: 6; }
+    .tabs.open { display: flex; margin: 0; top: 4rem; right: .75rem; transform: none; align-items: stretch; min-width: 11rem; z-index: 6; }
     .tabs.open a, .tabs.open a:not(.here), .tabs.open a:hover, .tabs.open a:focus-visible {
       writing-mode: horizontal-tb; font-size: .8rem; padding: .95rem 1.1rem; border: 0; border-radius: .55rem; }
     .tabs.open a { box-shadow: 0 .15rem .5rem rgba(28, 26, 23, .18); }

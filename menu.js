@@ -1,5 +1,5 @@
 // Phone menu: on narrow screens the side tabs fold into a menu behind a button
-// in the top right corner (faded to half while you scroll), and a quiet up arrow appears once you've scrolled
+// in the top right corner that slides away as you read down and back when you scroll up, and a quiet up arrow appears once you've scrolled
 // down a long page. Both buttons are made here so each page only needs this script.
 (() => {
   const tabs = document.querySelector('nav.tabs');
@@ -42,10 +42,17 @@
   up.setAttribute('aria-label', 'Back to top');
   up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.append(up);
+  // Newspaper style: hide the menu button while reading down, bring it back on a small scroll up.
+  let lastY = scrollY;
   const onScroll = () => {
-    up.classList.toggle('show', scrollY > innerHeight * 1.5);
-    btn.classList.toggle('faded', scrollY > 80);
+    const y = scrollY;
+    up.classList.toggle('show', y > innerHeight * 1.5);
+    if (y < 80) btn.classList.remove('away');
+    else if (y > lastY + 4 && !tabs.classList.contains('open')) btn.classList.add('away');
+    else if (y < lastY - 4) btn.classList.remove('away');
+    if (Math.abs(y - lastY) > 4) lastY = y;
   };
+  btn.addEventListener('focus', () => btn.classList.remove('away'));
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   up.addEventListener('click', () => {

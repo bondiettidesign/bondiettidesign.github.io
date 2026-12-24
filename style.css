@@ -324,17 +324,16 @@
 
   /* Phone menu (2026-12-23): below 700px the side tabs fold into a menu. menu.js adds the button
      before the tabs; the open menu drops down from the top right, same black tabs, the page
-     you're on in its own color. The button stays in the corner and fades to half strength once
-     you scroll (full again at the top or when touched); the back-to-top arrow (also from menu.js)
+     you're on in its own color. Newspaper style (Brian's pick): the button slides away as you read
+     down and slides back as soon as you scroll up a little; the back-to-top arrow (also from menu.js)
      is a second way out of a long page. Desktop is unchanged:
      both buttons stay hidden there. */
   .menu-btn, .to-top { display: none; }
   @media (max-width: 700px) {
     .menu-btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .3rem;
                 position: fixed; top: .75rem; right: .75rem; z-index: 6; width: 2.75rem; height: 2.75rem; padding: 0;
-                background: #1c1a17; border: 0; border-radius: .55rem; cursor: pointer; transition: opacity .25s ease; }
-    .menu-btn.faded { opacity: .5; }
-    .menu-btn.faded:is(:hover, :focus-visible, :active, .open) { opacity: 1; }
+                background: #1c1a17; border: 0; border-radius: .55rem; cursor: pointer; transition: transform .25s ease; }
+    .menu-btn.away { transform: translateY(-4.5rem); }
     .menu-btn span { display: block; width: 1.25rem; height: 2px; background: var(--paper); border-radius: 1px; transition: transform .15s ease, opacity .15s ease; }
     .menu-btn.open span:nth-child(1) { transform: translateY(calc(.3rem + 2px)) rotate(45deg); }
     .menu-btn.open span:nth-child(2) { opacity: 0; }
@@ -345,10 +344,10 @@
       writing-mode: horizontal-tb; font-size: .8rem; padding: .95rem 1.1rem; border: 0; border-radius: .55rem; }
     .tabs.open a { box-shadow: 0 .15rem .5rem rgba(28, 26, 23, .18); }
     .tabs.open a:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
-    /* Back to top: a small paper-colored circle with a faint arrow, bottom right, fades in */
-    .to-top { display: grid; place-items: center; position: fixed; right: .9rem; bottom: .9rem; z-index: 5;
+    /* Back to top: a small circle 10% darker than the page, set in from the corner, fades in */
+    .to-top { display: grid; place-items: center; position: fixed; right: 1.75rem; bottom: 2rem; z-index: 5;
               width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--rule); border-radius: 50%;
-              background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--faint); cursor: pointer;
+              background: color-mix(in srgb, var(--paper) 90%, var(--ink)); color: var(--faint); cursor: pointer;
               opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
     .to-top.show { opacity: 1; visibility: visible; }
     .to-top svg { width: 1.15rem; height: 1.15rem; }

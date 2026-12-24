@@ -359,3 +359,11 @@
     footer img { margin-left: 0; }
     footer nav.pages { justify-content: center; }
   }
+  /* Phone fix (2026-12-23): the menu button, menu links and up arrow are for tapping only, so a
+     quick double tap can't make the phone zoom in and push the page sideways; and nothing on a
+     phone page may stick out past the right edge. */
+  .menu-btn, .tabs a, .to-top { touch-action: manipulation; }
+  @media (max-width: 700px) {
+    html, body { overflow-x: clip; }
+    .tabs.open { max-width: calc(100vw - 1.5rem); }
+  }

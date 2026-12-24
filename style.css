@@ -321,3 +321,29 @@
   /* Caption and photo credit under a story's lead photo */
   .story-photo figcaption { font-style: italic; font-size: .9rem; color: var(--faint); margin-top: .45rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; }
   .story-photo .credit { font-family: var(--label-sans); font-style: normal; text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; }
+
+  /* Phone menu (2026-12-23): below 700px the side tabs fold into a menu. menu.js adds the button
+     before the tabs; the open menu drops down from the top right, same black tabs, the page
+     you're on in its own color. Desktop is unchanged: the button stays hidden there. */
+  .menu-btn { display: none; }
+  @media (max-width: 700px) {
+    .menu-btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .3rem;
+                position: fixed; top: .75rem; right: .75rem; z-index: 6; width: 2.75rem; height: 2.75rem; padding: 0;
+                background: #1c1a17; border: 0; border-radius: .55rem; cursor: pointer; }
+    .menu-btn span { display: block; width: 1.25rem; height: 2px; background: var(--paper); border-radius: 1px; transition: transform .15s ease, opacity .15s ease; }
+    .menu-btn.open span:nth-child(1) { transform: translateY(calc(.3rem + 2px)) rotate(45deg); }
+    .menu-btn.open span:nth-child(2) { opacity: 0; }
+    .menu-btn.open span:nth-child(3) { transform: translateY(calc(-.3rem - 2px)) rotate(-45deg); }
+    .menu-btn:focus-visible { outline: 2px solid var(--finch); outline-offset: 2px; }
+    .tabs.open { display: flex; margin: 0; top: 4rem; right: .75rem; transform: none; align-items: stretch; min-width: 11rem; z-index: 6; }
+    .tabs.open a, .tabs.open a:not(.here), .tabs.open a:hover, .tabs.open a:focus-visible {
+      writing-mode: horizontal-tb; font-size: .8rem; padding: .95rem 1.1rem; border: 0; border-radius: .55rem; }
+    .tabs.open a { box-shadow: 0 .15rem .5rem rgba(28, 26, 23, .18); }
+    .tabs.open a:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
+  }
+  /* Footer on phones: Meg and the copyright line centered (and the home page's page links) */
+  @media (max-width: 700px) {
+    footer { align-items: center; padding-left: 0; text-align: center; }
+    footer img { margin-left: 0; }
+    footer nav.pages { justify-content: center; }
+  }

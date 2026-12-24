@@ -35,7 +35,9 @@
   // Close it when the screen widens back to the side tabs.
   matchMedia('(min-width: 701px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 
-  // Back to top: shows after scrolling about a screen and a half; puts focus back on the menu button.
+  // Back to top: shows after scrolling about a screen and a half. One tap scrolls all the way up.
+  // Focus moves to the menu button first, then the scroll starts: moving focus after starting a
+  // smooth scroll can stop the scroll on phones, which made the arrow need a second tap.
   const up = document.createElement('button');
   up.className = 'to-top';
   up.type = 'button';
@@ -57,7 +59,7 @@
   onScroll();
   up.addEventListener('click', () => {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
     btn.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
   });
 })();

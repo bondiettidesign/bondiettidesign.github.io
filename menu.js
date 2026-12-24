@@ -61,5 +61,16 @@
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     btn.focus({ preventScroll: true });
     scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    // Safety net: if the scroll stops short without the reader touching the page, finish it.
+    let touched = false;
+    const mark = () => { touched = true; };
+    addEventListener('touchstart', mark, { once: true, passive: true });
+    addEventListener('wheel', mark, { once: true, passive: true });
+    const finish = () => {
+      removeEventListener('touchstart', mark); removeEventListener('wheel', mark);
+      if (!touched && scrollY > 0) scrollTo({ top: 0, behavior: 'auto' });
+    };
+    if ('onscrollend' in window) addEventListener('scrollend', finish, { once: true });
+    else setTimeout(finish, 1500);
   });
 })();

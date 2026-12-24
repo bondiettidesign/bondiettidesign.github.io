@@ -1,5 +1,6 @@
 // Phone menu: on narrow screens the side tabs fold into a menu behind a button
-// in the top right corner. The button is made here so each page only needs this script.
+// at the top right of the page, and a quiet up arrow appears once you've scrolled
+// down a long page. Both buttons are made here so each page only needs this script.
 (() => {
   const tabs = document.querySelector('nav.tabs');
   if (!tabs) return;
@@ -33,4 +34,20 @@
   });
   // Close it when the screen widens back to the side tabs.
   matchMedia('(min-width: 701px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+
+  // Back to top: shows after scrolling about a screen and a half; puts focus back on the menu button.
+  const up = document.createElement('button');
+  up.className = 'to-top';
+  up.type = 'button';
+  up.setAttribute('aria-label', 'Back to top');
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.append(up);
+  const onScroll = () => up.classList.toggle('show', scrollY > innerHeight * 1.5);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  up.addEventListener('click', () => {
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    btn.focus({ preventScroll: true });
+  });
 })();

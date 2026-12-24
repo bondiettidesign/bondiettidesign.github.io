@@ -324,22 +324,32 @@
 
   /* Phone menu (2026-12-23): below 700px the side tabs fold into a menu. menu.js adds the button
      before the tabs; the open menu drops down from the top right, same black tabs, the page
-     you're on in its own color. Desktop is unchanged: the button stays hidden there. */
-  .menu-btn { display: none; }
+     you're on in its own color. The button sits at the top of the page and scrolls away with it;
+     the back-to-top arrow (also from menu.js) is the way out of a long page. Desktop is unchanged:
+     both buttons stay hidden there. */
+  .menu-btn, .to-top { display: none; }
   @media (max-width: 700px) {
     .menu-btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .3rem;
-                position: fixed; top: .75rem; right: .75rem; z-index: 6; width: 2.75rem; height: 2.75rem; padding: 0;
+                position: absolute; top: .75rem; right: .75rem; z-index: 6; width: 2.75rem; height: 2.75rem; padding: 0;
                 background: #1c1a17; border: 0; border-radius: .55rem; cursor: pointer; }
     .menu-btn span { display: block; width: 1.25rem; height: 2px; background: var(--paper); border-radius: 1px; transition: transform .15s ease, opacity .15s ease; }
     .menu-btn.open span:nth-child(1) { transform: translateY(calc(.3rem + 2px)) rotate(45deg); }
     .menu-btn.open span:nth-child(2) { opacity: 0; }
     .menu-btn.open span:nth-child(3) { transform: translateY(calc(-.3rem - 2px)) rotate(-45deg); }
     .menu-btn:focus-visible { outline: 2px solid var(--finch); outline-offset: 2px; }
-    .tabs.open { display: flex; margin: 0; top: 4rem; right: .75rem; transform: none; align-items: stretch; min-width: 11rem; z-index: 6; }
+    .tabs.open { display: flex; position: absolute; margin: 0; top: 4rem; right: .75rem; transform: none; align-items: stretch; min-width: 11rem; z-index: 6; }
     .tabs.open a, .tabs.open a:not(.here), .tabs.open a:hover, .tabs.open a:focus-visible {
       writing-mode: horizontal-tb; font-size: .8rem; padding: .95rem 1.1rem; border: 0; border-radius: .55rem; }
     .tabs.open a { box-shadow: 0 .15rem .5rem rgba(28, 26, 23, .18); }
     .tabs.open a:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
+    /* Back to top: a small paper-colored circle with a faint arrow, bottom right, fades in */
+    .to-top { display: grid; place-items: center; position: fixed; right: .9rem; bottom: .9rem; z-index: 5;
+              width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--rule); border-radius: 50%;
+              background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--faint); cursor: pointer;
+              opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
+    .to-top.show { opacity: 1; visibility: visible; }
+    .to-top svg { width: 1.15rem; height: 1.15rem; }
+    .to-top:focus-visible { outline: 2px solid var(--finch); outline-offset: 2px; }
   }
   /* Footer on phones: Meg and the copyright line centered (and the home page's page links) */
   @media (max-width: 700px) {

@@ -2,8 +2,8 @@
 <pre id="out">running…</pre>
 <div id="frames"></div>
 <script>
-const pages = ['index.html','writing.html','poems.html','gallery.html','about.html','tustumena.html','the-snek.html','why-im-not-a-cowboy.html','the-gospel-of-john-denver.html','beneath-the-surface-chapter-three.html'];
-const widths = [360, 390];
+const pages = ['index.html','gallery.html','tustumena.html','why-im-not-a-cowboy.html','beneath-the-surface-chapter-three.html'];
+const widths = [320, 412];
 const out = document.getElementById('out'); let log = [];
 const desc = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : '');
 function check(page, w, open) {

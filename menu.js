@@ -66,11 +66,14 @@
     const mark = () => { touched = true; };
     addEventListener('touchstart', mark, { once: true, passive: true });
     addEventListener('wheel', mark, { once: true, passive: true });
+    let done = false;
     const finish = () => {
+      if (done) return; done = true;
       removeEventListener('touchstart', mark); removeEventListener('wheel', mark);
+      removeEventListener('scrollend', finish);
       if (!touched && scrollY > 0) scrollTo({ top: 0, behavior: 'auto' });
     };
-    if ('onscrollend' in window) addEventListener('scrollend', finish, { once: true });
-    else setTimeout(finish, 1500);
+    addEventListener('scrollend', finish, { once: true });
+    setTimeout(finish, 2000);   // for browsers without scrollend, and in case it never fires
   });
 })();

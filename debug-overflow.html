@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>overflow check</title></head><body>
+<pre id="out">running…</pre>
+<div id="frames"></div>
+<script>
+const pages = ['index.html','writing.html','poems.html','gallery.html','about.html','tustumena.html','the-snek.html','why-im-not-a-cowboy.html','the-gospel-of-john-denver.html','beneath-the-surface-chapter-three.html'];
+const widths = [360, 390];
+const out = document.getElementById('out'); let log = [];
+const desc = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : '');
+function check(page, w, open) {
+  return new Promise(res => {
+    const f = document.createElement('iframe'); f.width = w; f.height = 700; f.style.border = '1px solid red';
+    document.getElementById('frames').append(f);
+    f.onload = () => setTimeout(() => {
+      const d = f.contentDocument, win = f.contentWindow;
+      if (open) { const b = d.querySelector('.menu-btn'); if (b) b.click(); }
+      setTimeout(() => {
+        const cw = d.documentElement.clientWidth, sw = d.documentElement.scrollWidth;
+        const bad = [...d.querySelectorAll('body *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && (r.right > cw + 0.5 || r.left < -0.5); })
+          .slice(0, 8).map(el => { const r = el.getBoundingClientRect(); return desc(el) + ' L' + Math.round(r.left) + ' R' + Math.round(r.right) + ' pos=' + win.getComputedStyle(el).position; });
+        log.push(`${page} @${w}${open ? ' OPEN' : ''}: client ${cw} scroll ${sw} ${sw > cw ? 'OVERFLOW' : 'ok'}${bad.length ? '\n   ' + bad.join('\n   ') : ''}`);
+        out.textContent = log.join('\n'); f.remove(); res();
+      }, 400);
+    }, 600);
+    f.src = page;
+  });
+}
+(async () => { for (const p of pages) for (const w of widths) { await check(p, w, false); await check(p, w, true); } log.push('DONE'); out.textContent = log.join('\n'); })();
+</script></body></html>
